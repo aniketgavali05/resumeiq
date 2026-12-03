@@ -1,7 +1,8 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:8082/api",
+  baseURL: "https://resumeiq-backend-ufcy.onrender.com",  
+  // http://localhost:8082/api
   timeout: 30000,
   headers: {
     "Content-Type": "application/json",
