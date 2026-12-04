@@ -1,28 +1,26 @@
-import axios from 'axios';
+import axios from "axios";
 
 const api = axios.create({
-  baseURL: ' https://resumeiq-backend-ufcy.onrender.com',
+  baseURL:
+    process.env.NEXT_PUBLIC_API_URL ||
+    "http://localhost:8082/api",
+  timeout: 30000,
 });
 
-api.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem('token');
+api.interceptors.request.use((config) => {
+  if (typeof window !== "undefined") {
+    const token = localStorage.getItem("token");
 
     if (token) {
-      config.headers.Authorization =
-        `Bearer ${token}`;
+      config.headers.Authorization = `Bearer ${token}`;
     }
+  }
 
-    if (!(config.data instanceof FormData)) {
-      config.headers['Content-Type'] =
-        'application/json';
-    } else {
-      delete config.headers['Content-Type'];
-    }
+  if (!(config.data instanceof FormData)) {
+    config.headers["Content-Type"] = "application/json";
+  }
 
-    return config;
-  },
-  (error) => Promise.reject(error)
-);
+  return config;
+});
 
 export default api;
